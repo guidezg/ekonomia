@@ -1,0 +1,143 @@
+/*
+ * Text sizes
+ *
+ * All sizes are in rem. The root size is 16px on phones and small windows and
+ * grows with the window on large screens. The smallest size, --text-small, is
+ * therefore never below 14px. When space runs out the layout reflows or scrolls;
+ * it must not shrink the text.
+ */
+:root {
+  font-size: clamp(16px, min(1.25vw, 2.1vh), 48px);
+
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-title: 1.125rem;
+  --text-large: 1.5rem;
+
+  --font-main: "Fira Sans", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-paper: "Gelasio", Georgia, "Times New Roman", serif;
+
+  --navy-dark: #0c2144;
+  --navy: #143366;
+  --navy-light: #255096;
+  --cyan: #0088cc;
+  --gold: #f5b800;
+  --red: #b81f1f;
+
+  --page: linear-gradient(180deg, #dce6e0 0%, #c2d1c8 100%);
+  --surface: #ffffff;
+  --surface-muted: #eef4f1;
+  --border: #a9bcb2;
+  --text: #22333f;
+  --text-muted: #455664;
+
+  /* Chart colors, matching ui/colors.js */
+  --rate: #1e5aa8;
+  --inflation: #d08f00;
+  --production: #7a4b2a;
+  --money: #4b7730;
+  --unemployment: #566673;
+
+  --gap: 0.75rem;
+  --radius: 0.5rem;
+  --touch: 2.75rem; /* 44px, the recommended smallest touch target */
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  height: 100%;
+  background: #dce6e0;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--text);
+  font: 400 var(--text-body) / 1.45 var(--font-main);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h2,
+h3 {
+  color: var(--navy);
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: var(--navy-light);
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--cyan);
+  outline-offset: 0.125rem;
+}
+
+.screen {
+  height: 100%;
+  background: var(--page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

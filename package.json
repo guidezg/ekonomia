@@ -1,0 +1,59 @@
+{
+  "name": "ekonomia",
+  "productName": "Ekonomia",
+  "version": "1.0.0",
+  "description": "€konomia, the monetary policy game, for browsers, computers and phones",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "license": "MIT",
+  "author": "guidezg",
+  "homepage": "https://github.com/guidezg/ekonomia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guidezg/ekonomia.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:ui": "playwright test",
+    "icons": "node scripts/make-icons.js",
+    "desktop": "vite build && electron .",
+    "desktop:build": "vite build && electron-builder --publish never",
+    "mobile:sync": "vite build && cap sync",
+    "android:open": "npm run mobile:sync && cap open android",
+    "ios:open": "npm run mobile:sync && cap open ios",
+    "map": "node scripts/make-map.js",
+    "scores:dev": "wrangler dev --port 8787",
+    "scores:deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/fira-sans": "^6.0.2",
+    "@fontsource/gelasio": "^6.0.2",
+    "@playwright/test": "^1.66.1",
+    "d3-geo": "^3.1.2",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2",
+    "wrangler": "^4.177.0"
+  }
+}

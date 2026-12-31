@@ -1,0 +1,12 @@
+@import "@fontsource/fira-sans/400.css";
+@import "@fontsource/fira-sans/600.css";
+@import "@fontsource/fira-sans/800.css";
+@import "@fontsource/gelasio/400.css";
+@import "@fontsource/gelasio/400-italic.css";
+@import "@fontsource/gelasio/700.css";
+@import "./base.css";
+@import "./components.css";
+@import "./dialog.css";
+@import "./welcome.css";
+@import "./board.css";
+@import "./views.css";

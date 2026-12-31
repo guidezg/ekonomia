@@ -1,0 +1,40 @@
+appId: com.guidezg.ekonomia
+productName: Ekonomia
+copyright: Copyright (c) 2026 guidezg
+directories:
+  output: release
+files:
+  - dist/**
+  - electron/**
+  - package.json
+  - LICENSE
+artifactName: Ekonomia-${version}-${os}-${arch}.${ext}
+
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Ekonomia-${version}-windows-setup.${ext}
+portable:
+  artifactName: Ekonomia-${version}-windows-portable.${ext}
+
+mac:
+  category: public.app-category.educational-games
+  icon: build/icon-mac.png
+  # An ad-hoc signature. Apple silicon does not run apps without one.
+  identity: "-"
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+
+linux:
+  category: Game
+  maintainer: guidezg <guidezg@users.noreply.github.com>
+  target:
+    - AppImage
+    - deb

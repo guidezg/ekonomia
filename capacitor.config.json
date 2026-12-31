@@ -1,0 +1,12 @@
+{
+  "appId": "com.guidezg.ekonomia",
+  "appName": "€konomia",
+  "webDir": "dist",
+  "backgroundColor": "#dce6e0",
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

@@ -1,0 +1,547 @@
+/*
+ * The board has three layouts:
+ *   - narrow windows: compact two-line header, tabs at the bottom
+ *   - from 1000px: header in one line with the stability gauge
+ *   - phones held sideways: tabs in a column on the left to save height
+ */
+#board {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "rate"
+    "tabs";
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+}
+
+#main {
+  grid-area: main;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* Header */
+#header {
+  display: grid;
+  grid-area: header;
+  grid-template-areas:
+    "brand buttons"
+    "status status"
+    "timeline timeline";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #f4f8f6 0%, #e3ebe6 100%);
+}
+
+.brand {
+  display: flex;
+  grid-area: brand;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.logo {
+  font-size: 1.375rem;
+}
+
+#player-name {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-buttons {
+  display: flex;
+  grid-area: buttons;
+  gap: 0.375rem;
+}
+
+.status {
+  display: flex;
+  grid-area: status;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+#period {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+#stability {
+  --level: #2c7a29;
+}
+
+#stability[data-level="warning"] {
+  --level: #8a5f00;
+}
+
+#stability[data-level="bad"] {
+  --level: var(--red);
+}
+
+.stability-text {
+  color: var(--level);
+  font-weight: 600;
+}
+
+.stability-text::before {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.375rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.gauge {
+  display: none;
+}
+
+#gauge-needle {
+  transform-origin: 60px 52px;
+  transition: transform 0.45s ease-out;
+}
+
+#timeline {
+  display: grid;
+  grid-area: timeline;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+#timeline li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.125rem 0;
+  border-radius: 0.25rem;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#timeline .current-year {
+  background: rgb(30 90 168 / 14%);
+  color: var(--navy);
+}
+
+#timeline .star {
+  width: 1rem;
+  height: 1rem;
+}
+
+.quarters {
+  display: flex;
+  gap: 0.125rem;
+  margin-top: 0.125rem;
+}
+
+.quarters i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: 1px solid #83968d;
+  border-radius: 0.125rem;
+  background: #d5dfda;
+}
+
+.quarters .passed {
+  border-color: var(--navy);
+  background: var(--rate);
+}
+
+.quarters .current {
+  border-color: #9e6b00;
+  background: var(--gold);
+}
+
+/* Key Interest Rate */
+#rate-control {
+  display: grid;
+  grid-area: rate;
+  grid-template-areas:
+    "label slider"
+    "stepper confirm";
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 0.75rem;
+  padding: 0.25rem 0.75rem 0.5rem;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, #e3ece7 0%, #c8d6ce 100%);
+}
+
+#rate-control > label {
+  grid-area: label;
+  color: var(--navy);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.stepper {
+  display: flex;
+  grid-area: stepper;
+  overflow: hidden;
+  border: 1px solid var(--navy-dark);
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.stepper button {
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: var(--navy-light);
+  font-size: var(--text-title);
+  font-weight: 800;
+}
+
+.stepper input {
+  width: 5.25rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-title);
+  font-weight: 800;
+  text-align: center;
+}
+
+.stepper :focus-visible {
+  outline-color: var(--gold);
+  outline-offset: -0.1875rem;
+}
+
+#confirm {
+  grid-area: confirm;
+}
+
+.slider {
+  --thumb: 1.75rem;
+
+  grid-area: slider;
+}
+
+#rate-slider {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+#rate-slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(
+    90deg,
+    var(--cyan) calc(var(--thumb) / 2 + var(--position) * (100% - var(--thumb))),
+    #8fa398 0
+  );
+}
+
+#rate-slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -0.625rem;
+  border: 0.1875rem solid #ffffff;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--navy);
+  box-shadow: 0 0.0625rem 0.25rem rgb(0 0 0 / 45%);
+}
+
+#rate-slider::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: #8fa398;
+}
+
+#rate-slider::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--cyan);
+}
+
+#rate-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0.1875rem solid #ffffff;
+  border-radius: 50%;
+  background: var(--navy);
+}
+
+.slider-scale {
+  display: none;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  line-height: 1.2;
+}
+
+/* Center each label under its position of the thumb. */
+.slider-scale span {
+  display: flex;
+  justify-content: center;
+  width: var(--thumb);
+}
+
+/* Tabs */
+#tabs {
+  display: flex;
+  grid-area: tabs;
+  padding-bottom: var(--safe-bottom);
+  background: var(--navy-dark);
+}
+
+#tabs button {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-height: 3.5rem;
+  padding: 0.25rem 0.125rem;
+  border: 0;
+  background: #f4f8f6;
+  color: var(--navy);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#tabs button[aria-current] {
+  background: linear-gradient(180deg, #1e4585 0%, #10274d 100%);
+  color: #ffffff;
+}
+
+#tabs button:focus-visible {
+  outline-offset: -0.1875rem;
+}
+
+#tabs svg {
+  width: 2rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+#tabs .long {
+  display: none;
+}
+
+#tabs .has-news::after {
+  position: absolute;
+  top: 0.25rem;
+  left: calc(50% + 0.75rem);
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #d92b2b;
+  content: "";
+}
+
+/* Tablets and small windows */
+@media (min-width: 640px) {
+  #header {
+    grid-template-areas:
+      "brand status buttons"
+      "timeline timeline timeline";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .status {
+    justify-content: flex-end;
+  }
+
+  #rate-control {
+    grid-template-areas:
+      "label slider confirm"
+      "stepper slider confirm";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-top: 0.375rem;
+  }
+
+  .slider-scale {
+    display: flex;
+  }
+
+  #confirm {
+    min-width: 6rem;
+    min-height: 3.25rem;
+  }
+
+  #tabs .long {
+    display: inline;
+  }
+
+  #tabs .short {
+    display: none;
+  }
+}
+
+/* Computers and large tablets */
+@media (min-width: 1000px) and (min-height: 541px) {
+  #header {
+    grid-template-areas: "brand timeline status buttons";
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 1.25rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .brand {
+    max-width: 14rem;
+  }
+
+  .logo {
+    font-size: 1.75rem;
+  }
+
+  #timeline {
+    justify-self: center;
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  .status {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  #stability {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gauge {
+    display: block;
+    width: 5.5rem;
+    height: 2.75rem;
+    overflow: visible;
+  }
+
+  #rate-control {
+    padding-inline: 1rem;
+  }
+
+  #tabs button {
+    flex-basis: 0;
+    font-size: var(--text-body);
+  }
+}
+
+/* Phones held sideways */
+@media (max-height: 540px) and (min-width: 560px) {
+  #board {
+    grid-template-areas:
+      "tabs header"
+      "tabs main"
+      "tabs rate";
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-bottom: var(--safe-bottom);
+    padding-left: 0;
+  }
+
+  #tabs {
+    flex-direction: column;
+    padding: 0 0 0 var(--safe-left);
+    overflow-y: auto;
+  }
+
+  #tabs button {
+    min-height: 3.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  #tabs .long {
+    display: none;
+  }
+
+  #tabs .short {
+    display: inline;
+  }
+
+  #header {
+    grid-template-areas: "timeline status buttons";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding-block: 0.125rem;
+  }
+
+  .brand,
+  #period {
+    display: none;
+  }
+
+  .status {
+    justify-content: flex-end;
+  }
+
+  #rate-control {
+    grid-template-areas: "label stepper slider confirm";
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    padding-block: 0.25rem;
+  }
+
+  #rate-control > label {
+    max-width: 5.5rem;
+    line-height: 1.2;
+  }
+
+  #confirm {
+    min-width: 4.5rem;
+    min-height: var(--touch);
+  }
+
+  .slider-scale {
+    display: none;
+  }
+}
+
+@media (max-height: 540px) and (min-width: 560px) and (max-width: 760px) {
+  #stability-label {
+    display: none;
+  }
+
+  #rate-control > label {
+    display: none;
+  }
+
+  #rate-control {
+    grid-template-areas: "stepper slider confirm";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+/* The menu has a help entry too, so this button can make room for the timeline. */
+@media (max-height: 540px) and (min-width: 560px) and (max-width: 640px) {
+  #help {
+    display: none;
+  }
+
+  #header {
+    gap: 0.5rem;
+  }
+}

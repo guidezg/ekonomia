@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="euro-map" aria-hidden="true" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="landNormal" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="420" y2="600">
+      <stop offset="0" stop-color="#7fbf6a" />
+      <stop offset="0.55" stop-color="#8cc152" />
+      <stop offset="1" stop-color="#c3bf55" />
+    </linearGradient>
+    <linearGradient id="landBear" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="420" y2="600">
+      <stop offset="0" stop-color="#cfae74" />
+      <stop offset="1" stop-color="#a97f45" />
+    </linearGradient>
+    <linearGradient id="landFlood" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="420" y2="600">
+      <stop offset="0" stop-color="#7fae96" />
+      <stop offset="1" stop-color="#5f9079" />
+    </linearGradient>
+    <linearGradient id="landWinter" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="420" y2="600">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#dfeaf3" />
+    </linearGradient>
+    <linearGradient id="mapRock" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.45" stop-color="#a9a598" />
+      <stop offset="0.55" stop-color="#7d796d" />
+    </linearGradient>
+    <linearGradient id="mapGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe27a" />
+      <stop offset="1" stop-color="#e5a100" />
+    </linearGradient>
+    <radialGradient id="mapSun">
+      <stop offset="0.45" stop-color="#ffd84a" />
+      <stop offset="0.5" stop-color="#ffd84a" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#ffd84a" stop-opacity="0" />
+    </radialGradient>
+    <filter id="mapShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#0d3140" flood-opacity="0.45" />
+    </filter>
+    <filter id="mapSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+
+    <g id="map-mountain">
+      <path fill="url(#mapRock)" d="M-13 5 L-4 -10 L0 -5 L6 -15 L16 5 Z" />
+      <path fill="#ffffff" d="M6 -15 L1.5 -7.5 L4.5 -8.5 L6.5 -6 L8.5 -8.5 L10 -7.2 Z M-4 -10 L-7 -5 L-4.5 -6 L-2.5 -4 L-1.5 -7 Z" />
+    </g>
+    <g id="map-tree">
+      <path fill="#6b4a2b" d="M-1.2 0 H1.2 V4 H-1.2 Z" />
+      <path class="tree-top" d="M0 -14 L5.5 -5 H3 L7 1 H-7 L-3 -5 H-5.5 Z" />
+    </g>
+    <g id="map-turbine">
+      <path fill="#ffffff" stroke="#7d93a0" stroke-width="0.5" d="M-1 0 L-1.6 17 H1.6 L1 0 Z" />
+      <g class="turbine-blades" fill="#ffffff" stroke="#7d93a0" stroke-width="0.5">
+        <path d="M-0.8 0 L0 -12 L1.3 -3 Z" />
+        <path d="M-0.8 0 L0 -12 L1.3 -3 Z" transform="rotate(120)" />
+        <path d="M-0.8 0 L0 -12 L1.3 -3 Z" transform="rotate(240)" />
+      </g>
+      <circle r="1.5" fill="#dfe8ec" stroke="#7d93a0" stroke-width="0.5" />
+    </g>
+    <g id="map-cloud">
+      <path d="M-34 12 A13 13 0 0 1 -28 -12 A20 20 0 0 1 8 -18 A15 15 0 0 1 33 -4 A9 9 0 0 1 32 12 Z" />
+    </g>
+    <g id="map-flake" stroke-linecap="round" fill="none">
+      <path d="M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5" />
+    </g>
+  </defs>
+
+  <path class="map-graticule" d="{{GRATICULE}}" />
+  <g class="map-waves">
+    <path d="M70 215 q6 -5 12 0 t12 0 M150 330 q6 -5 12 0 t12 0 M95 120 q6 -5 12 0 t12 0 M225 90 q6 -5 12 0 t12 0" />
+    <path d="M395 505 q6 -5 12 0 t12 0 M300 545 q6 -5 12 0 t12 0 M560 560 q6 -5 12 0 t12 0 M690 545 q6 -5 12 0 t12 0" />
+  </g>
+
+  <g class="map-others">
+    <path class="others-wall" d="{{OTHERS}}" transform="translate(0 5)" />
+    <path class="others-land" d="{{OTHERS}}" />
+  </g>
+
+  <g filter="url(#mapShadow)">
+    <g class="map-wall" transform="translate(0 {{WALL_HEIGHT}})">
+      {{WALLS}}
+    </g>
+    <g class="map-land">
+      {{LANDS}}
+    </g>
+  </g>
+
+  <g class="map-rivers">
+    {{RIVERS}}
+  </g>
+  <g class="map-mountains">
+    {{MOUNTAINS}}
+  </g>
+  <g class="map-trees">
+    {{TREES}}
+  </g>
+  {{TURBINES}}
+
+  <!-- Eiffel Tower -->
+  <g transform="translate({2.3, 48.6})" fill="none" stroke="#4d4a5c" stroke-linejoin="round">
+    <path stroke-width="2" d="M-7 3 Q-1.5 -8 0 -25 Q1.5 -8 7 3" />
+    <path stroke-width="1.6" d="M-4.2 -3 H4.2 M-2.3 -10 H2.3 M-3.8 3 Q0 -4 3.8 3" />
+  </g>
+  <!-- Dutch windmill -->
+  <g transform="translate({5.6, 52.2})">
+    <path fill="#b5533c" stroke="#74311f" stroke-width="0.6" d="M-3.5 -6 H3.5 L5 5 H-5 Z" />
+    <path fill="#74311f" d="M-4 -6 Q0 -12 4 -6 Z" />
+    <path stroke="#ffffff" stroke-width="1.8" d="M-7 -14 L7 -0 M7 -14 L-7 0" />
+  </g>
+  <!-- Greek temple -->
+  <g transform="translate({22.3, 38.0})" fill="#fdfaf0" stroke="#9a927c" stroke-width="0.7">
+    <path d="M-10 -9 L0 -14.5 L10 -9 Z" />
+    <path d="M-8 -8.5 h2.6 v8 h-2.6 z M-3.7 -8.5 h2.6 v8 h-2.6 z M1.1 -8.5 h2.6 v8 h-2.6 z M5.4 -8.5 h2.6 v8 h-2.6 z M-10 -0.5 H10 V2 H-10 Z" />
+  </g>
+
+  <!-- Seat of the Monetary Council -->
+  <g transform="translate({9.6, 50.7})">
+    <ellipse cy="9" rx="29" ry="6" fill="#0c2144" opacity="0.22" />
+    <g fill="#ffffff" stroke="#143366" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-24 8 H24 V4 H-24 Z M-21 4 H21 V0.5 H-21 Z" />
+      <path fill="#dbe6f4" d="M-18 0.5 H18 V-15 H-18 Z" />
+      <path d="M-17 -15 h5 v15.5 h-5 z M-7.5 -15 h5 v15.5 h-5 z M2.5 -15 h5 v15.5 h-5 z M12 -15 h5 v15.5 h-5 z" />
+      <path fill="#255096" d="M-23 -15 L0 -31 L23 -15 Z" />
+    </g>
+    <circle cy="-24" r="10.5" fill="url(#mapGold)" stroke="#ffffff" stroke-width="1.5" />
+    <path fill="none" stroke="#143366" stroke-width="2.2" stroke-linecap="round" d="M4 -28 A5.5 5.5 0 1 0 4 -20 M-7 -25.4 H1 M-7 -22.6 H1" />
+  </g>
+
+  <g class="props-normal">
+    <circle cx="105" cy="75" r="62" fill="url(#mapSun)" />
+    <g fill="#ffffff" opacity="0.85">
+      <use href="#map-cloud" class="cloud" transform="translate(330 85) scale(0.9)" />
+      <use href="#map-cloud" class="cloud slow" transform="translate(770 300) scale(0.7)" />
+    </g>
+  </g>
+  <g class="map-ship">
+    <g transform="translate(120 425)">
+      <path fill="#1f4a86" d="M-21 0 H23 L16 10 H-15 Z" />
+      <path fill="#e0503f" d="M-15 -7 h9 v7 h-9 z" />
+      <path fill="#f2b233" d="M-5 -7 h9 v7 h-9 z M-10 -14 h9 v7 h-9 z" />
+      <path fill="#4fa36b" d="M5 -7 h7 v7 h-7 z" />
+      <path fill="#ffffff" d="M13 -13 h6 v13 h-6 z" />
+      <path fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.7" d="M-27 13 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0" />
+    </g>
+  </g>
+
+  <g class="props-bear">
+    <path fill="none" stroke="#b81f1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" d="M95 90 L170 145 L215 115 L300 215" />
+    <path fill="#b81f1f" d="M318 236 L288 224 L311 203 Z" />
+    <g transform="translate({12.5, 53.0}) translate(86 10) scale(1.2)">
+      <ellipse cy="24" rx="25" ry="5" fill="#2a1a0c" opacity="0.25" />
+      <path fill="#6a4326" d="M-20 24 C-24 4 -14 -6 0 -6 C14 -6 24 4 20 24 Z" />
+      <path fill="#8f6440" d="M-10 24 C-12 10 -6 4 0 4 C6 4 12 10 10 24 Z" />
+      <circle cx="-12" cy="-25" r="6" fill="#6a4326" />
+      <circle cx="12" cy="-25" r="6" fill="#6a4326" />
+      <circle cx="-12" cy="-25" r="3" fill="#a97b58" />
+      <circle cx="12" cy="-25" r="3" fill="#a97b58" />
+      <circle cy="-15" r="15.5" fill="#7a4f2f" />
+      <ellipse cy="-9.5" rx="7.5" ry="6" fill="#d0a783" />
+      <ellipse cy="-12.5" rx="3" ry="2.2" fill="#26160b" />
+      <path fill="none" stroke="#26160b" stroke-width="1.3" stroke-linecap="round" d="M0 -10 V-8 M-3.5 -5.5 Q0 -8.5 3.5 -5.5" />
+      <circle cx="-6" cy="-18" r="1.9" fill="#26160b" />
+      <circle cx="6" cy="-18" r="1.9" fill="#26160b" />
+      <path stroke="#26160b" stroke-width="1.5" stroke-linecap="round" d="M-9 -22 L-4 -21 M9 -22 L4 -21" />
+    </g>
+  </g>
+
+  <g class="props-flood">
+    <g fill="#2f7fae" opacity="0.55">
+      <ellipse transform="translate({7.4, 51.2})" rx="34" ry="12" />
+      <ellipse transform="translate({2.3, 47.6})" rx="38" ry="13" />
+      <ellipse transform="translate({9.6, 45.1})" rx="30" ry="9" />
+    </g>
+    <g stroke-linecap="round" class="rain">
+      <path class="rain-line" d="M250 150 L205 330 M290 150 L245 330 M330 150 L285 330 M370 150 L325 330" />
+      <path class="rain-line" d="M405 195 L360 360 M440 195 L395 360 M475 195 L430 360" />
+    </g>
+    <g fill="#5d7485">
+      <use href="#map-cloud" transform="translate(300 130) scale(1.9)" />
+      <use href="#map-cloud" transform="translate(440 175) scale(1.35)" opacity="0.92" />
+    </g>
+    <g transform="translate({4.0, 46.6})">
+      <path fill="#c8472f" d="M-9 -6 L0 -14 L9 -6 Z" />
+      <path fill="#fff4dc" d="M-7 -6 H7 V2 H-7 Z" />
+      <path fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" d="M-14 3 q3.5 -3 7 0 t7 0 t7 0 t7 0" />
+    </g>
+  </g>
+
+  <g class="props-winter">
+    <g fill="#e6eef4">
+      <use href="#map-cloud" transform="translate(300 105) scale(1.7)" />
+      <use href="#map-cloud" transform="translate(790 290) scale(1.3)" />
+    </g>
+    <g class="snow" stroke="#5d8fb8" stroke-width="1.5">
+      <use href="#map-flake" transform="translate(240 190)" />
+      <use href="#map-flake" transform="translate(300 235) scale(1.2)" />
+      <use href="#map-flake" transform="translate(355 180) scale(0.9)" />
+      <use href="#map-flake" transform="translate(430 215) scale(1.2)" />
+      <use href="#map-flake" transform="translate(500 190)" />
+      <use href="#map-flake" transform="translate(570 235) scale(0.9)" />
+      <use href="#map-flake" transform="translate(265 300) scale(0.9)" />
+      <use href="#map-flake" transform="translate(475 290) scale(1.1)" />
+    </g>
+    <g transform="translate({2.6, 46.4}) scale(1.3)">
+      <ellipse cy="15" rx="15" ry="3.5" fill="#3c5a70" opacity="0.3" />
+      <g fill="#ffffff" stroke="#8fb0c8" stroke-width="1">
+        <circle cy="6" r="10" />
+        <circle cy="-8.5" r="7" />
+      </g>
+      <path fill="#143366" d="M-7.5 -14 H7.5 V-12 H-7.5 Z M-4.5 -22 H4.5 V-14 H-4.5 Z" />
+      <path fill="#d5392b" d="M-7 -4 Q0 0 7 -4 L6.5 -1.5 Q0 2.5 -6.5 -1.5 Z M3 -1 L6 6 L2.5 7 L1 0 Z" />
+      <path fill="#f07c14" d="M0 -9 L8 -7.5 L0 -6.8 Z" />
+      <circle cx="-2.6" cy="-10.5" r="1" fill="#22333f" />
+      <circle cx="2.6" cy="-10.5" r="1" fill="#22333f" />
+    </g>
+  </g>
+</svg>

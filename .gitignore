@@ -1,0 +1,27 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs
+*.log
+
+# Dependencies and build output
+node_modules/
+dist/
+release/
+playwright-report/
+test-results/
+
+# Signing keys
+*.keystore
+*.jks
+
+# Local data of the score server
+.wrangler/

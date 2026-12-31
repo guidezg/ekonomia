@@ -1,0 +1,14 @@
+// Score server of the shared Hall of Fame. See docs/scores.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ekonomia-scores",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ekonomia-scores", "migrations_dir": "server/migrations" }
+  ],
+  // At most 20 games per minute from one address
+  "ratelimits": [
+    { "name": "SUBMISSIONS", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
