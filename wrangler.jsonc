@@ -5,7 +5,7 @@
   "main": "server/worker.js",
   "compatibility_date": "2026-12-01",
   "d1_databases": [
-    { "binding": "DB", "database_name": "ekonomia-scores", "migrations_dir": "server/migrations" }
+    { "binding": "DB", "database_name": "ekonomia-scores", "database_id": "c0b108b9-b192-499e-abfd-a42abecb26dc", "migrations_dir": "server/migrations" }
   ],
   // At most 20 games per minute from one address
   "ratelimits": [

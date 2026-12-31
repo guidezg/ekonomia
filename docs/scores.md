@@ -4,11 +4,20 @@ All versions of the game share one ranking. It is stored by a small server in th
 
 The game sends the player's decisions, not a score. The server replays the game with the same code and calculates the score itself. It stores the username, difficulty, decisions, score and date, but no addresses or other personal data.
 
-Until the server is set up, the game keeps finished games on the device and sends them later.
+If the server cannot be reached, the game keeps finished games on the device and sends them later.
+
+## Publishing changes
+
+The server is online at `https://ekonomia-scores.ekonomia.workers.dev`. After a change to its code or to the rules of the game, publish it again:
+
+```bash
+npx wrangler login
+npm run scores:deploy
+```
 
 ## Setting it up
 
-You only need to do this once.
+This is already done. You only need these steps for a server of your own, for example for a copy of the game.
 
 1. Create a free account at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) and sign in from the project folder:
    ```bash
